@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Mastery Slide Creator</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎯</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🎯 Mastery Slide Creator</h1>
+                <div class="header-actions">
+                    <button id="previewBtn" class="btn-secondary">Preview</button>
+                    <button id="presentBtn" class="btn-primary">Present</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="slide-generator">
+                    <h3>Generate Slides</h3>
+                    <textarea id="slidePrompt" placeholder="Describe your Mastery session topic...&#10;&#10;Example: 'Create slides about overcoming limiting beliefs in relationships'"></textarea>
+                    <button id="generateBtn" class="btn-primary">Generate Slides</button>
+                </div>
+
+                <div class="slide-list">
+                    <h3>Slides</h3>
+                    <div id="slidesList" class="slides-container">
+                        <div class="slide-item active" data-slide="0">
+                            <div class="slide-preview">
+                                <h4>Welcome</h4>
+                                <p>Sample slide</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="addSlideBtn" class="btn-outline">+ Add Slide</button>
+                </div>
+            </aside>
+
+            <!-- Editor -->
+            <section class="editor">
+                <div class="slide-editor">
+                    <div id="currentSlide" class="slide-canvas">
+                        <div class="slide-content">
+                            <h1 contenteditable="true" class="slide-title">Welcome to Mastery Session</h1>
+                            <p contenteditable="true" class="slide-text">Click to edit this text. Share insights, ask questions, transform lives.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="editor-controls">
+                    <button id="addTextBtn" class="control-btn">📝 Add Text</button>
+                    <button id="addImageBtn" class="control-btn">🖼️ Add Image</button>
+                    <button id="styleBtn" class="control-btn">🎨 Style</button>
+                    <button id="layoutBtn" class="control-btn">📐 Layout</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Presentation Modal -->
+        <div id="presentationModal" class="modal">
+            <div class="presentation-container">
+                <div id="presentationSlide" class="presentation-slide">
+                    <div class="slide-content">
+                        <h1>Welcome to Mastery Session</h1>
+                        <p>Click to edit this text. Share insights, ask questions, transform lives.</p>
+                    </div>
+                </div>
+                <div class="presentation-controls">
+                    <button id="prevSlide">← Previous</button>
+                    <span id="slideCounter">1 / 1</span>
+                    <button id="nextSlide">Next →</button>
+                    <button id="exitPresentation">Exit</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay hidden">
+            <div class="loading-content">
+                <div class="spinner"></div>
+                <p>Creating your slides...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
